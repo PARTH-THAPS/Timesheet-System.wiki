@@ -19,6 +19,11 @@ The EJB module contains the main business functionality and the components res
 The BRAVO-TSS application is deployed on GlassFish Server 7.0.21. The application uses Jakarta Faces and PrimeFaces for the web interface, Enterprise JavaBeans (EJB) for the business layer, JPA for persistence, and MariaDB as the database system.
 The following diagram illustrates the general layered architecture used as the basis for the application's structure.
 
+
+<img width="915" height="622" alt="image" src="https://github.com/user-attachments/assets/291ebd2c-43b0-47d8-887e-4bc821010aa3" />
+
+
+
 Figure 1: General layered architecture
 The diagram separates the application into four conceptual layers:
 
@@ -33,6 +38,9 @@ In the BRAVO-TSS implementation, these responsibilities are distributed primaril
 The BRAVO-TSS application is implemented according to a layered architecture that separates presentation, application logic, business logic, and data persistence. The architecture defines distinct responsibilities for each layer and provides a structured separation between user interaction, application control, business functionality, and persistent data management.
 2.1 Architectural Model
 The layered architecture introduced in the Overview is realized in BRAVO-TSS using the Jakarta EE application model. The implementation is distributed across the Client, Web, EJB, and Database tiers, with the corresponding components responsible for processing requests and transferring data between the user interface, business functionality, and persistent storage.
+
+<img width="812" height="728" alt="image" src="https://github.com/user-attachments/assets/677bf8ba-5eaa-4c08-b7b4-79de28143e48" />
+
 
 Figure 2: Jakarta EE architecture and interaction between the application layers
 The Jakarta EE architecture maps the conceptual layers to specific application components. The Presentation Layer is represented by the browser and XHTML/JSF pages, while the Application Logic Layer includes components such as the Faces Servlet, backing beans, JSF Render Kit, and EJB references. The Business Logic Layer provides the Facades and their business functionality, while the EIS layer connects the application to persistent storage through JPA and JDBC.
@@ -97,6 +105,9 @@ The Util package contains utility functionality used by different components o
 The EJB module also contains the application's Enterprise JavaBeans. These components provide the business functionality used by the web layer and are managed by the GlassFish EJB container.
 The EJB architecture can be illustrated using the following diagram:
 
+<img width="937" height="693" alt="image" src="https://github.com/user-attachments/assets/da288fa2-2d21-4f86-a600-a535aa88ef9a" />
+
+
 Figure 3: EJB and persistence architecture
 The diagram shows the relationship between the business functions, data access objects, entities, JPA, JDBC, and the database. In the BRAVO-TSS implementation, the web layer communicates with the business components in the EJB module. The business components use the DAOs and entities to access persistent data. JPA provides the persistence mechanism, while JDBC provides the connection to the MariaDB database.
 3.8 Configuration Files
@@ -151,5 +162,4 @@ The TSS uses GlassFish security mechanisms for authentication and role-based aut
 Authentication: Users are authenticated using their email address stored in the EMAILADDRESS column of the PERSONtable. The corresponding password information is stored in the PASSWORD column. The GlassFish JDBC Realm retrieves and validates the stored credentials using the configured database connection.
 Authorization: After successful authentication, the user's assigned roles are retrieved from the PERSON_ROLE_VIEW. The ROLE column identifies the roles assigned to each user. These roles are used by the application to restrict access to functionality according to the user's permissions.
 Database and Realm Integration: The JDBC Realm connects the application's database with the GlassFish security infrastructure. The PERSON_ROLE_VIEW provides the mapping between users and their assigned roles, while the jdbc/BRAVO-TSS JNDI resource is used to access the application's database.
-Passwords are stored as SHA-256 digests and encoded using Base64. The detailed GlassFish Realm configuration, database setup, and required configuration steps are documented in the [Project Manual](https://gitlab.uni-koblenz.de/jeewa-2026-bravo/jeewa-2026-bravo/-/wikis/home/Project-Manual) under the configuration section.
-
+Passwords are stored as SHA-256 digests and encoded using Base64.
